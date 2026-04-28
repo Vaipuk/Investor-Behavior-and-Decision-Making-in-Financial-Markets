@@ -1,0 +1,182 @@
+METHODOLOGY STATISTICS SUMMARY
+DAT-490 Capstone — Social Media & Stock Market Herding
+Generated: methodology_figures/generate_methodology_figures.py
+======================================================================
+
+======================================================================
+FIGURE 1: CSAD Herding Regression Results
+Model: CSAD_t = α + β₁|R_m,t| + β₂R_m,t² + ε
+======================================================================
+India: α=0.00735, β₁=0.0149, β₂=4.3737, p=0.6539, R²=0.0124 → No herding
+Indonesia: α=0.01275, β₁=0.3718, β₂=1.1931, p=0.5867, R²=0.3348 → No herding
+Vietnam: CSAD is zero (single stock) – regression not applicable
+Us: α=0.01063, β₁=0.1118, β₂=6.7805, p=0.5312, R²=0.0639 → No herding
+
+======================================================================
+FIGURE 2: Market Daily Return Correlation Matrix
+======================================================================
+Trading days with all markets: 113
+Correlation matrix:
+            India  Indonesia  Vietnam      Us
+India      1.0000     0.2986   0.0562  0.0682
+Indonesia  0.2986     1.0000   0.0998 -0.1032
+Vietnam    0.0562     0.0998   1.0000  0.1706
+Us         0.0682    -0.1032   0.1706  1.0000
+
+======================================================================
+FIGURE 3: CSAD in High vs Low Volatility Regimes (t-tests)
+======================================================================
+India: High-vol CSAD=0.00884 (n=56), Low-vol CSAD=0.00654 (n=65), t=3.855, p=0.0002
+Indonesia: High-vol CSAD=0.01679 (n=56), Low-vol CSAD=0.01546 (n=65), t=1.002, p=0.3185
+Vietnam: CSAD is zero – skipped
+Us: High-vol CSAD=0.01248 (n=57), Low-vol CSAD=0.01090 (n=66), t=1.895, p=0.0605
+
+======================================================================
+FIGURE 4: Within-Country Market Variable Correlations
+======================================================================
+
+India (n=112):
+                Daily Return    CSAD  30d Volatility  Volume
+Daily Return          1.0000  0.0888         -0.1439 -0.0307
+CSAD                  0.0888  1.0000          0.4114  0.5532
+30d Volatility       -0.1439  0.4114          1.0000  0.4053
+Volume               -0.0307  0.5532          0.4053  1.0000
+
+Indonesia (n=112):
+                Daily Return    CSAD  30d Volatility  Volume
+Daily Return          1.0000 -0.2718         -0.0268 -0.2641
+CSAD                 -0.2718  1.0000          0.0780  0.5622
+30d Volatility       -0.0268  0.0780          1.0000  0.0769
+Volume               -0.2641  0.5622          0.0769  1.0000
+
+Vietnam (n=114):
+                Daily Return  30d Volatility  Volume
+Daily Return          1.0000         -0.0097 -0.1894
+30d Volatility       -0.0097          1.0000  0.0954
+Volume               -0.1894          0.0954  1.0000
+
+Us (n=114):
+                Daily Return    CSAD  30d Volatility  Volume
+Daily Return          1.0000 -0.0459         -0.0806 -0.1229
+CSAD                 -0.0459  1.0000          0.1895  0.5589
+30d Volatility       -0.0806  0.1895          1.0000  0.2678
+Volume               -0.1229  0.5589          0.2678  1.0000
+
+======================================================================
+FIGURE 5: Reddit–Market Correlation Matrices (Pearson, * p<0.05)
+======================================================================
+
+India (n=101 overlapping days):
+  daily_post_volume vs daily_return: r=-0.1253, p=0.2120
+  daily_post_volume vs CSAD: r=0.3611, p=0.0002  *
+  daily_post_volume vs volatility_30d: r=0.7516, p=0.0000  *
+  avg_daily_score vs daily_return: r=0.0002, p=0.9988
+  avg_daily_score vs CSAD: r=-0.1270, p=0.2058
+  avg_daily_score vs volatility_30d: r=-0.1527, p=0.1273
+  avg_daily_comments vs daily_return: r=0.0476, p=0.6362
+  avg_daily_comments vs CSAD: r=0.0138, p=0.8914
+  avg_daily_comments vs volatility_30d: r=-0.0200, p=0.8430
+
+Indonesia (n=93 overlapping days):
+  daily_post_volume vs daily_return: r=-0.3018, p=0.0033  *
+  daily_post_volume vs CSAD: r=0.2509, p=0.0153  *
+  daily_post_volume vs volatility_30d: r=-0.0199, p=0.8497
+  avg_daily_score vs daily_return: r=-0.1384, p=0.1857
+  avg_daily_score vs CSAD: r=0.0186, p=0.8599
+  avg_daily_score vs volatility_30d: r=-0.1850, p=0.0759
+  avg_daily_comments vs daily_return: r=-0.0452, p=0.6674
+  avg_daily_comments vs CSAD: r=-0.0077, p=0.9414
+  avg_daily_comments vs volatility_30d: r=-0.1527, p=0.1440
+
+Vietnam (n=91 overlapping days):
+  daily_post_volume vs daily_return: r=-0.0651, p=0.5399
+  daily_post_volume vs CSAD: r=nan, p=nan
+  daily_post_volume vs volatility_30d: r=-0.3581, p=0.0005  *
+  avg_daily_score vs daily_return: r=0.0795, p=0.4539
+  avg_daily_score vs CSAD: r=nan, p=nan
+  avg_daily_score vs volatility_30d: r=-0.0269, p=0.8000
+  avg_daily_comments vs daily_return: r=0.0958, p=0.3666
+  avg_daily_comments vs CSAD: r=nan, p=nan
+  avg_daily_comments vs volatility_30d: r=0.0039, p=0.9708
+
+Us (n=97 overlapping days):
+  daily_post_volume vs daily_return: r=-0.0751, p=0.4647
+  daily_post_volume vs CSAD: r=0.1542, p=0.1316
+  daily_post_volume vs volatility_30d: r=0.4665, p=0.0000  *
+  avg_daily_score vs daily_return: r=-0.0029, p=0.9774
+  avg_daily_score vs CSAD: r=0.0393, p=0.7025
+  avg_daily_score vs volatility_30d: r=0.3854, p=0.0001  *
+  avg_daily_comments vs daily_return: r=0.0267, p=0.7952
+  avg_daily_comments vs CSAD: r=0.0508, p=0.6209
+  avg_daily_comments vs volatility_30d: r=0.2722, p=0.0070  *
+
+======================================================================
+FIGURE 6: Reddit Post Volume vs Market Volatility (Scatter + OLS)
+======================================================================
+India: slope=0.0362, R²=0.5649, p=0.0000 (n=101)
+Indonesia: slope=-0.0036, R²=0.0004, p=0.8497 (n=93 *)
+Vietnam: slope=-0.0176, R²=0.1282, p=0.0005 (n=91 *)
+Us: slope=0.0119, R²=0.2176, p=0.0000 (n=97)
+
+======================================================================
+FIGURE 7: Reddit Engagement by Country — Kruskal-Wallis + Post-hoc
+======================================================================
+
+Score – Kruskal-Wallis: H=341.941, p=8.2910e-74
+  India vs Indonesia: U=1006861, p=0.0000  ***
+  India vs Vietnam: U=2872794, p=0.0000  ***
+  India vs Us: U=3621519, p=0.0697
+  Indonesia vs Vietnam: U=1461548, p=0.0000  ***
+  Indonesia vs Us: U=1911233, p=0.0000  ***
+  Vietnam vs Us: U=2360532, p=0.0000  ***
+
+Comments – Kruskal-Wallis: H=401.290, p=1.1632e-86
+  India vs Indonesia: U=843606, p=0.0000  ***
+  India vs Vietnam: U=2059824, p=0.0000  ***
+  India vs Us: U=2765888, p=0.0000  ***
+  Indonesia vs Vietnam: U=1264364, p=0.0000  ***
+  Indonesia vs Us: U=1736610, p=0.0040  ***
+  Vietnam vs Us: U=2588240, p=0.0000  ***
+
+======================================================================
+FIGURE 8: Temporal Coverage Check — Reddit vs Market
+======================================================================
+India: Reddit dates 2014-05-07 to 2026-04-06 | Market dates 2025-09-10 to 2026-03-06
+Indonesia: Reddit dates 2014-07-22 to 2026-04-05 | Market dates 2025-09-10 to 2026-03-06
+Vietnam: Reddit dates 2012-05-28 to 2026-04-06 | Market dates 2025-09-10 to 2026-03-06
+Us: Reddit dates 2015-09-14 to 2026-04-06 | Market dates 2025-09-10 to 2026-03-06
+
+======================================================================
+FIGURE 9: Reddit Data Availability by Country and Week
+======================================================================
+India: 2479 posts across 361 weeks
+Indonesia: 1091 posts across 278 weeks
+Vietnam: 1940 posts across 372 weeks
+Us: 3007 posts across 239 weeks
+
+======================================================================
+FIGURE 10: Full Feature Correlation Matrix (All Countries Pooled)
+======================================================================
+Pooled sample for feature correlation: n=382 row-days
+              Return    CSAD  30d Vol  Post Vol  Avg Score  Avg Cmts  Upvote Ratio
+Return        1.0000 -0.0704  -0.0190   -0.0719     0.0112    0.0388       -0.0504
+CSAD         -0.0704  1.0000   0.3687    0.0863     0.0137    0.0411        0.3217
+30d Vol      -0.0190  0.3687   1.0000   -0.0210     0.0435    0.2241        0.0986
+Post Vol     -0.0719  0.0863  -0.0210    1.0000     0.3916    0.2248       -0.0354
+Avg Score     0.0112  0.0137   0.0435    0.3916     1.0000    0.5667        0.1210
+Avg Cmts      0.0388  0.0411   0.2241    0.2248     0.5667    1.0000        0.0385
+Upvote Ratio -0.0504  0.3217   0.0986   -0.0354     0.1210    0.0385        1.0000
+
+Multicollinearity flags (|r| > 0.7):
+  None detected (all pairwise |r| ≤ 0.7)
+
+======================================================================
+DATA NOTES
+======================================================================
+Vietnam: Only 1 stock in dataset → CSAD is identically 0 → herding
+  regression not applicable.
+Indonesia: Reddit sample expanded to 1,091 posts (93 overlapping days).
+Vietnam: Reddit sample expanded to 1,940 posts (91 overlapping days).
+  Correlations are now statistically interpretable for Indonesia and Vietnam.
+Reddit date range extends beyond market data range; only overlapping
+  dates are used in cross-dataset analyses.

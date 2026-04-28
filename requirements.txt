@@ -1,0 +1,12 @@
+requests
+ntscraper
+yfinance
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+jupyter
+ipykernel
+deep-translator
+langdetect
